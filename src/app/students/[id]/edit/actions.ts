@@ -1,10 +1,19 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import {
+  CloudinaryAvatarValidationError,
+  cloudinaryService,
+} from "@/services/cloudinary-service";
 import { studentService } from "@/services/student-service";
+import { isCloudinaryAvatarPublicId } from "@/utils/cloudinary-avatar";
+import type { StudentAvatarAsset } from "@/types/student-avatar";
 import type { StudentFieldErrors, StudentFormActionResult } from "@/validators/student-validator";
 import { validateStudentForm } from "@/validators/student-validator";
-import { readStudentFormValues } from "@/utils/student-form-data";
+import {
+  readStudentAvatarPublicId,
+  readStudentFormValues,
+} from "@/utils/student-form-data";
 
 export async function updateStudentAction(
   id: string,
@@ -19,9 +28,21 @@ export async function updateStudentAction(
   }
 
   const validation = validateStudentForm(readStudentFormValues(formData));
+  const avatarPublicId = readStudentAvatarPublicId(formData);
 
   if (!validation.success) {
     return { success: false, fieldErrors: validation.fieldErrors };
+  }
+
+  if (
+    avatarPublicId !== null &&
+    !isCloudinaryAvatarPublicId(avatarPublicId)
+  ) {
+    return {
+      success: false,
+      fieldErrors: {},
+      formError: "Ảnh đại diện không hợp lệ. Vui lòng chọn ảnh lại.",
+    };
   }
 
   const fieldErrors: StudentFieldErrors = {};
@@ -38,7 +59,28 @@ export async function updateStudentAction(
     return { success: false, fieldErrors };
   }
 
-  if (!studentService.updateStudent(id, validation.input)) {
+  let avatar: StudentAvatarAsset | undefined;
+
+  if (avatarPublicId) {
+    try {
+      avatar = await cloudinaryService.getAvatar(avatarPublicId);
+    } catch (error) {
+      console.error(
+        "Unable to verify uploaded student avatar.",
+        error instanceof Error ? error.message : "Unknown error.",
+      );
+      return {
+        success: false,
+        fieldErrors: {},
+        formError:
+          error instanceof CloudinaryAvatarValidationError
+            ? "Ảnh đại diện không hợp lệ hoặc vượt quá 10 MB."
+            : "Không thể xác minh ảnh đại diện với Cloudinary.",
+      };
+    }
+  }
+
+  if (!studentService.updateStudent(id, validation.input, avatar)) {
     return {
       success: false,
       fieldErrors: {},
