@@ -1,9 +1,16 @@
 import { mockStudents } from "@/data/mock-students";
+import type { CreateRepository } from "@/repositories/create-repository";
 import type { ReadRepository } from "@/repositories/read-repository";
 import type { Student } from "@/types/student";
 
-export class StudentRepository implements ReadRepository<Student, string> {
-  constructor(private readonly students: readonly Student[] = mockStudents) {}
+export class StudentRepository
+  implements ReadRepository<Student, string>, CreateRepository<Student>
+{
+  private readonly students: Student[];
+
+  constructor(students: readonly Student[] = mockStudents) {
+    this.students = [...students];
+  }
 
   findAll(): readonly Student[] {
     return this.students;
@@ -11,5 +18,10 @@ export class StudentRepository implements ReadRepository<Student, string> {
 
   findById(id: string): Student | null {
     return this.students.find((student) => student.id === id) ?? null;
+  }
+
+  create(student: Student): Student {
+    this.students.push(student);
+    return student;
   }
 }
