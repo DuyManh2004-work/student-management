@@ -4,31 +4,15 @@ import { revalidatePath } from "next/cache";
 import { studentService } from "@/services/student-service";
 import type {
   StudentFieldErrors,
-  StudentFormValues,
+  StudentFormActionResult,
 } from "@/validators/student-validator";
 import { validateStudentForm } from "@/validators/student-validator";
-
-export type CreateStudentActionResult =
-  | { success: true }
-  | { success: false; fieldErrors: StudentFieldErrors };
-
-function getStringField(formData: FormData, name: keyof StudentFormValues) {
-  const value = formData.get(name);
-  return typeof value === "string" ? value : "";
-}
+import { readStudentFormValues } from "@/utils/student-form-data";
 
 export async function createStudentAction(
   formData: FormData,
-): Promise<CreateStudentActionResult> {
-  const values: StudentFormValues = {
-    studentCode: getStringField(formData, "studentCode"),
-    fullName: getStringField(formData, "fullName"),
-    email: getStringField(formData, "email"),
-    phone: getStringField(formData, "phone"),
-    dateOfBirth: getStringField(formData, "dateOfBirth"),
-    gender: getStringField(formData, "gender"),
-    address: getStringField(formData, "address"),
-  };
+): Promise<StudentFormActionResult> {
+  const values = readStudentFormValues(formData);
   const validation = validateStudentForm(values);
 
   if (!validation.success) {

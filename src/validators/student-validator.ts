@@ -9,6 +9,14 @@ export type StudentFormValidationResult =
   | { success: true; input: CreateStudentInput }
   | { success: false; fieldErrors: StudentFieldErrors };
 
+export type StudentFormActionResult =
+  | { success: true }
+  | {
+      success: false;
+      fieldErrors: StudentFieldErrors;
+      formError?: string;
+    };
+
 const genders: readonly Gender[] = ["Male", "Female", "Other"];
 
 export function isGender(value: string): value is Gender {
