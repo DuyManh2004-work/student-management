@@ -1,10 +1,12 @@
 import { StudentRepository } from "@/repositories/student-repository";
+import type { CreateRepository } from "@/repositories/create-repository";
 import type { ReadRepository } from "@/repositories/read-repository";
-import type { Student } from "@/types/student";
+import type { CreateStudentInput, Student } from "@/types/student";
 
 export class StudentService {
   constructor(
-    private readonly studentRepository: ReadRepository<Student, string>,
+    private readonly studentRepository: ReadRepository<Student, string> &
+      CreateRepository<Student>,
   ) {}
 
   getAllStudents(): readonly Student[] {
@@ -13,6 +15,43 @@ export class StudentService {
 
   getStudentById(id: string): Student | null {
     return this.studentRepository.findById(id);
+  }
+
+  isStudentCodeTaken(studentCode: string): boolean {
+    const normalizedCode = studentCode.trim().toLocaleUpperCase("en-US");
+
+    return this.studentRepository
+      .findAll()
+      .some(
+        (student) =>
+          student.studentCode.trim().toLocaleUpperCase("en-US") ===
+          normalizedCode,
+      );
+  }
+
+  isEmailTaken(email: string): boolean {
+    const normalizedEmail = email.trim().toLocaleLowerCase("en-US");
+
+    return this.studentRepository
+      .findAll()
+      .some(
+        (student) =>
+          student.email.trim().toLocaleLowerCase("en-US") ===
+          normalizedEmail,
+      );
+  }
+
+  createStudent(input: CreateStudentInput): Student {
+    const now = new Date();
+    const student: Student = {
+      ...input,
+      id: crypto.randomUUID(),
+      avatarUrl: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    return this.studentRepository.create(student);
   }
 }
 

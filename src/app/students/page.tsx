@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { StudentTable } from "@/components/students/student-table";
 import { studentService } from "@/services/student-service";
 import styles from "./page.module.css";
@@ -7,7 +8,8 @@ export const metadata: Metadata = {
   title: "Danh sách sinh viên | Student Management System",
 };
 
-export default function StudentsPage() {
+export default async function StudentsPage() {
+  await connection();
   const students = studentService.getAllStudents();
 
   return (

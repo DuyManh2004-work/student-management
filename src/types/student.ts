@@ -13,3 +13,14 @@ export interface Student {
   readonly createdAt: Date;
   readonly updatedAt: Date;
 }
+
+export type CreateStudentInput = Pick<
+  Student,
+  | "studentCode"
+  | "fullName"
+  | "email"
+  | "phone"
+  | "dateOfBirth"
+  | "gender"
+  | "address"
+>;
