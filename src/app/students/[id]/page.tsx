@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DeleteStudentButton } from "@/components/students/delete-student-button";
 import { StudentAvatar } from "@/components/students/student-avatar";
 import { studentService } from "@/services/student-service";
 import type { Gender } from "@/types/student";
@@ -90,12 +91,18 @@ export default async function StudentDetailPage({
           />
         </dl>
 
-        <Link
-          className={styles.editLink}
-          href={`/students/${encodeURIComponent(student.id)}/edit`}
-        >
-          Chỉnh sửa thông tin
-        </Link>
+        <div className={styles.actions}>
+          <Link
+            className={styles.editLink}
+            href={`/students/${encodeURIComponent(student.id)}/edit`}
+          >
+            Chỉnh sửa thông tin
+          </Link>
+          <DeleteStudentButton
+            studentId={student.id}
+            studentName={student.fullName}
+          />
+        </div>
       </article>
     </main>
   );

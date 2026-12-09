@@ -1,5 +1,6 @@
 import { mockStudents } from "@/data/mock-students";
 import type { CreateRepository } from "@/repositories/create-repository";
+import type { DeleteRepository } from "@/repositories/delete-repository";
 import type { ReadRepository } from "@/repositories/read-repository";
 import type { UpdateRepository } from "@/repositories/update-repository";
 import type { Student } from "@/types/student";
@@ -8,7 +9,8 @@ export class StudentRepository
   implements
     ReadRepository<Student, string>,
     CreateRepository<Student>,
-    UpdateRepository<Student, string>
+    UpdateRepository<Student, string>,
+    DeleteRepository<Student, string>
 {
   private readonly students: Student[];
 
@@ -38,5 +40,16 @@ export class StudentRepository
 
     this.students[index] = student;
     return student;
+  }
+
+  delete(id: string): Student | null {
+    const index = this.students.findIndex((student) => student.id === id);
+
+    if (index === -1) {
+      return null;
+    }
+
+    const [deletedStudent] = this.students.splice(index, 1);
+    return deletedStudent ?? null;
   }
 }
