@@ -44,4 +44,11 @@ server khởi động. Sinh viên mới sẽ mất khi server khởi động l�
 chỉ phù hợp cho giai đoạn học tập, không thay thế cơ sở dữ liệu bền vững hoặc
 phù hợp cho triển khai production/serverless.
 
-Upload ảnh và Cloudinary sẽ được tích hợp ở giai đoạn riêng sau.
+## Cloudinary
+
+Thêm các biến `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` và
+`CLOUDINARY_API_SECRET` vào `.env.local`. File này đã được Git bỏ qua; không đặt
+API secret vào biến có tiền tố `NEXT_PUBLIC_` hoặc gửi nó về trình duyệt.
+
+Route `POST /api/cloudinary/signature` tạo chữ ký upload cho ảnh đại diện với
+định dạng JPG, JPEG, PNG hoặc WebP. API secret chỉ được dùng phía server.
