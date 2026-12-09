@@ -19,7 +19,9 @@ export async function updateStudentAction(
   id: string,
   formData: FormData,
 ): Promise<StudentFormActionResult> {
-  if (!studentService.getStudentById(id)) {
+  const currentStudent = studentService.getStudentById(id);
+
+  if (!currentStudent) {
     return {
       success: false,
       fieldErrors: {},
@@ -88,8 +90,31 @@ export async function updateStudentAction(
     };
   }
 
+  let warning: string | undefined;
+
+  if (
+    avatar &&
+    currentStudent.avatarPublicId &&
+    currentStudent.avatarPublicId !== avatar.publicId
+  ) {
+    try {
+      await cloudinaryService.deleteAvatar(currentStudent.avatarPublicId);
+    } catch (error) {
+      console.error(
+        "Student was updated, but the previous Cloudinary avatar could not be deleted.",
+        error instanceof Error ? error.message : "Unknown error.",
+      );
+      warning =
+        "Đã lưu thông tin sinh viên, nhưng không thể xóa ảnh đại diện cũ khỏi Cloudinary.";
+    }
+  }
+
   revalidatePath("/students");
   revalidatePath(`/students/${encodeURIComponent(id)}`);
+
+  if (warning) {
+    return { success: true, warning };
+  }
 
   return { success: true };
 }

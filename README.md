@@ -55,6 +55,8 @@ Route `POST /api/cloudinary/signature` tạo chữ ký upload cho ảnh đại d
 upload ảnh trực tiếp bằng chữ ký và chỉ lưu ảnh sau khi server xác minh metadata
 từ Cloudinary. API secret chỉ được dùng phía server.
 
+Khi thay ảnh đại diện, ảnh cũ được xóa sau khi thông tin sinh viên đã cập nhật.
+
 Ứng dụng hiện chưa có đăng nhập, vì vậy endpoint ký ảnh chưa gắn với một người
 dùng cụ thể. Trước khi triển khai công khai, cần bổ sung xác thực và giới hạn
 tần suất gọi endpoint.

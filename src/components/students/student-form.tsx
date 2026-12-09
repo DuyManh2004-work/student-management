@@ -176,6 +176,11 @@ export function StudentForm({
         return;
       }
 
+      if (result.warning) {
+        setFormError(result.warning);
+        return;
+      }
+
       router.push(successHref);
     } catch (error) {
       console.error(
