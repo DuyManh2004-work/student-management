@@ -56,6 +56,8 @@ upload ảnh trực tiếp bằng chữ ký và chỉ lưu ảnh sau khi server 
 từ Cloudinary. API secret chỉ được dùng phía server.
 
 Khi thay ảnh đại diện, ảnh cũ được xóa sau khi thông tin sinh viên đã cập nhật.
+Khi xóa sinh viên, ảnh Cloudinary được xóa trước; nếu việc xóa ảnh thất bại,
+sinh viên sẽ được giữ lại để có thể thử lại.
 
 Ứng dụng hiện chưa có đăng nhập, vì vậy endpoint ký ảnh chưa gắn với một người
 dùng cụ thể. Trước khi triển khai công khai, cần bổ sung xác thực và giới hạn
