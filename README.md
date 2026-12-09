@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Student Management System
 
-## Getting Started
+Ứng dụng quản lý sinh viên được xây dựng bằng Next.js 16, React và TypeScript.
+Giao diện hiện dùng CSS thuần và App Router.
 
-First, run the development server:
+## Chạy dự án
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Các lệnh kiểm tra:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Chức năng hiện có
 
-To learn more about Next.js, take a look at the following resources:
+- `/students`: danh sách sinh viên và nút mở form thêm mới.
+- `/students/new`: form tạo sinh viên, kiểm tra dữ liệu ở server và ngăn gửi lặp.
+- `/students/[id]`: trang chi tiết sinh viên.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Cấu trúc chính
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app/`: các route và bố cục App Router.
+- `src/components/students/`: giao diện có thể tái sử dụng như bảng, avatar và form.
+- `src/data/`: dữ liệu mẫu ban đầu.
+- `src/repositories/`: abstraction và thao tác với dữ liệu.
+- `src/services/`: nghiệp vụ quản lý sinh viên.
+- `src/validators/`: các hàm kiểm tra dữ liệu đầu vào.
+- `src/types/`: kiểu TypeScript dùng chung.
 
-## Deploy on Vercel
+## Lưu trữ dữ liệu
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Dữ liệu hiện được giữ trong bộ nhớ của server và khởi tạo lại từ dữ liệu mẫu khi
+server khởi động. Sinh viên mới sẽ mất khi server khởi động lại; cách lưu này
+chỉ phù hợp cho giai đoạn học tập, không thay thế cơ sở dữ liệu bền vững hoặc
+phù hợp cho triển khai production/serverless.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Upload ảnh và Cloudinary sẽ được tích hợp ở giai đoạn riêng sau.
