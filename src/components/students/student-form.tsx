@@ -2,8 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
-import { createStudentAction } from "@/app/students/new/actions";
-import type { StudentFieldErrors } from "@/validators/student-validator";
+import type {
+  StudentFieldErrors,
+  StudentFormAction,
+  StudentFormValues,
+} from "@/validators/student-validator";
 import styles from "./student-form.module.css";
 
 function FieldError({
@@ -24,7 +27,19 @@ function FieldError({
   );
 }
 
-export function StudentForm() {
+interface StudentFormProps {
+  action: StudentFormAction;
+  initialValues?: StudentFormValues;
+  submitLabel: string;
+  successHref: string;
+}
+
+export function StudentForm({
+  action,
+  initialValues,
+  submitLabel,
+  successHref,
+}: StudentFormProps) {
   const router = useRouter();
   const isSubmittingRef = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,16 +59,15 @@ export function StudentForm() {
     setFormError(null);
 
     try {
-      const result = await createStudentAction(
-        new FormData(event.currentTarget),
-      );
+      const result = await action(new FormData(event.currentTarget));
 
       if (!result.success) {
         setFieldErrors(result.fieldErrors);
+        setFormError(result.formError ?? null);
         return;
       }
 
-      router.push("/students");
+      router.push(successHref);
     } catch (error) {
       console.error("Unable to create student.", error);
       setFormError("Không thể lưu sinh viên lúc này. Vui lòng thử lại.");
@@ -85,6 +99,7 @@ export function StudentForm() {
             name="studentCode"
             type="text"
             required
+            defaultValue={initialValues?.studentCode ?? ""}
             aria-invalid={Boolean(fieldErrors.studentCode)}
             aria-describedby={
               fieldErrors.studentCode ? "studentCode-error" : undefined
@@ -104,6 +119,7 @@ export function StudentForm() {
             name="fullName"
             type="text"
             required
+            defaultValue={initialValues?.fullName ?? ""}
             aria-invalid={Boolean(fieldErrors.fullName)}
             aria-describedby={
               fieldErrors.fullName ? "fullName-error" : undefined
@@ -120,6 +136,7 @@ export function StudentForm() {
             name="email"
             type="email"
             required
+            defaultValue={initialValues?.email ?? ""}
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? "email-error" : undefined}
           />
@@ -134,6 +151,7 @@ export function StudentForm() {
             name="phone"
             type="tel"
             required
+            defaultValue={initialValues?.phone ?? ""}
             aria-invalid={Boolean(fieldErrors.phone)}
             aria-describedby={fieldErrors.phone ? "phone-error" : undefined}
           />
@@ -147,6 +165,7 @@ export function StudentForm() {
             name="dateOfBirth"
             type="date"
             required
+            defaultValue={initialValues?.dateOfBirth ?? ""}
             aria-invalid={Boolean(fieldErrors.dateOfBirth)}
             aria-describedby={
               fieldErrors.dateOfBirth ? "dateOfBirth-error" : undefined
@@ -163,7 +182,7 @@ export function StudentForm() {
           <select
             id="gender"
             name="gender"
-            defaultValue=""
+            defaultValue={initialValues?.gender ?? ""}
             required
             aria-invalid={Boolean(fieldErrors.gender)}
             aria-describedby={fieldErrors.gender ? "gender-error" : undefined}
@@ -186,6 +205,7 @@ export function StudentForm() {
             name="address"
             rows={3}
             required
+            defaultValue={initialValues?.address ?? ""}
             aria-invalid={Boolean(fieldErrors.address)}
             aria-describedby={
               fieldErrors.address ? "address-error" : undefined
@@ -196,8 +216,12 @@ export function StudentForm() {
       </div>
 
       <div className={styles.actions}>
-        <button className={styles.submitButton} type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Đang lưu..." : "Thêm sinh viên"}
+        <button
+          className={styles.submitButton}
+          type="submit"
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Đang lưu..." : submitLabel}
         </button>
       </div>
     </form>

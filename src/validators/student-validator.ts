@@ -16,6 +16,9 @@ export type StudentFormActionResult =
       fieldErrors: StudentFieldErrors;
       formError?: string;
     };
+export type StudentFormAction = (
+  formData: FormData,
+) => Promise<StudentFormActionResult>;
 
 const genders: readonly Gender[] = ["Male", "Female", "Other"];
 

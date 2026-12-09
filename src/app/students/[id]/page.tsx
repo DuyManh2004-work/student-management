@@ -89,6 +89,13 @@ export default async function StudentDetailPage({
             value={formatDate(student.updatedAt)}
           />
         </dl>
+
+        <Link
+          className={styles.editLink}
+          href={`/students/${encodeURIComponent(student.id)}/edit`}
+        >
+          Chỉnh sửa thông tin
+        </Link>
       </article>
     </main>
   );
