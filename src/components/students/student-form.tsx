@@ -1,7 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
+import {
+  deleteStudentAvatar,
+  uploadStudentAvatar,
+} from "@/utils/cloudinary-avatar-upload";
+import { validateStudentAvatarFile } from "@/validators/student-avatar-validator";
 import type {
   StudentFieldErrors,
   StudentFormAction,
@@ -30,6 +42,7 @@ function FieldError({
 interface StudentFormProps {
   action: StudentFormAction;
   initialValues?: StudentFormValues;
+  initialAvatarUrl?: string | null;
   submitLabel: string;
   successHref: string;
 }
@@ -37,6 +50,7 @@ interface StudentFormProps {
 export function StudentForm({
   action,
   initialValues,
+  initialAvatarUrl,
   submitLabel,
   successHref,
 }: StudentFormProps) {
@@ -45,6 +59,59 @@ export function StudentForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<StudentFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [avatarPreviewUrl, setAvatarPreviewUrl] = useState<string | null>(
+    initialAvatarUrl ?? null,
+  );
+  const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [uploadedAvatar, setUploadedAvatar] = useState<{
+    file: File;
+    publicId: string;
+  } | null>(null);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const avatarPreviewObjectUrlRef = useRef<string | null>(null);
+
+  useEffect(
+    () => () => {
+      if (avatarPreviewObjectUrlRef.current) {
+        URL.revokeObjectURL(avatarPreviewObjectUrlRef.current);
+      }
+    },
+    [],
+  );
+
+  function releaseAvatarPreviewObjectUrl() {
+    if (avatarPreviewObjectUrlRef.current) {
+      URL.revokeObjectURL(avatarPreviewObjectUrlRef.current);
+      avatarPreviewObjectUrlRef.current = null;
+    }
+  }
+
+  function handleAvatarChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    releaseAvatarPreviewObjectUrl();
+    const objectUrl = URL.createObjectURL(file);
+    avatarPreviewObjectUrlRef.current = objectUrl;
+    setAvatarFile(file);
+    setAvatarPreviewUrl(objectUrl);
+    setAvatarError(null);
+  }
+
+  function clearAvatarSelection() {
+    releaseAvatarPreviewObjectUrl();
+    setAvatarFile(null);
+    setAvatarPreviewUrl(initialAvatarUrl ?? null);
+    setAvatarError(null);
+
+    if (avatarInputRef.current) {
+      avatarInputRef.current.value = "";
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,20 +124,69 @@ export function StudentForm({
     setIsSubmitting(true);
     setFieldErrors({});
     setFormError(null);
+    setAvatarError(null);
 
     try {
-      const result = await action(new FormData(event.currentTarget));
+      const formElement = event.currentTarget;
+      let avatarPublicId: string | null = null;
+
+      if (avatarFile) {
+        const validationError = validateStudentAvatarFile(avatarFile);
+
+        if (validationError) {
+          setAvatarError(validationError);
+          return;
+        }
+
+        if (uploadedAvatar?.file === avatarFile) {
+          avatarPublicId = uploadedAvatar.publicId;
+        } else {
+          avatarPublicId = await uploadStudentAvatar(avatarFile);
+          setUploadedAvatar({ file: avatarFile, publicId: avatarPublicId });
+        }
+      }
+
+      const formData = new FormData(formElement);
+
+      if (avatarPublicId) {
+        formData.set("avatarPublicId", avatarPublicId);
+      }
+
+      const result = await action(formData);
 
       if (!result.success) {
         setFieldErrors(result.fieldErrors);
         setFormError(result.formError ?? null);
+
+        if (avatarPublicId) {
+          try {
+            await deleteStudentAvatar(avatarPublicId);
+            setUploadedAvatar(null);
+          } catch (error) {
+            console.error(
+              "Could not clean up an avatar after student validation failed.",
+              error instanceof Error ? error.message : "Unknown error.",
+            );
+            setFormError(
+              "Không thể lưu sinh viên và không thể dọn ảnh tạm khỏi Cloudinary.",
+            );
+          }
+        }
+
         return;
       }
 
       router.push(successHref);
     } catch (error) {
-      console.error("Unable to create student.", error);
-      setFormError("Không thể lưu sinh viên lúc này. Vui lòng thử lại.");
+      console.error(
+        "Unable to save student.",
+        error instanceof Error ? error.message : "Unknown error.",
+      );
+      setFormError(
+        error instanceof Error
+          ? error.message
+          : "Không thể lưu sinh viên lúc này. Vui lòng thử lại.",
+      );
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
@@ -213,6 +329,47 @@ export function StudentForm({
           />
           <FieldError id="address-error" message={fieldErrors.address} />
         </div>
+
+        <div className={`${styles.field} ${styles.fullWidth}`}>
+          <label htmlFor="avatarFile">Ảnh đại diện</label>
+          <input
+            ref={avatarInputRef}
+            accept="image/jpeg,image/png,image/webp"
+            disabled={isSubmitting}
+            id="avatarFile"
+            type="file"
+            onChange={handleAvatarChange}
+            aria-invalid={Boolean(avatarError)}
+            aria-describedby={avatarError ? "avatar-error" : "avatar-help"}
+          />
+          <p className={styles.helpText} id="avatar-help">
+            JPG, JPEG, PNG hoặc WebP; dung lượng tối đa 10 MB. Không bắt buộc.
+          </p>
+          <FieldError id="avatar-error" message={avatarError ?? undefined} />
+          <div className={styles.avatarPreview}>
+            {avatarPreviewUrl ? (
+              <Image
+                src={avatarPreviewUrl}
+                alt="Xem trước ảnh đại diện"
+                width={128}
+                height={128}
+                unoptimized
+              />
+            ) : (
+              <span>Chưa có ảnh</span>
+            )}
+          </div>
+          {avatarFile ? (
+            <button
+              className={styles.clearAvatarButton}
+              type="button"
+              onClick={clearAvatarSelection}
+              disabled={isSubmitting}
+            >
+              Bỏ ảnh đã chọn
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <div className={styles.actions}>
@@ -221,7 +378,7 @@ export function StudentForm({
           type="submit"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Đang lưu..." : submitLabel}
+          {isSubmitting ? "Đang tải ảnh và lưu..." : submitLabel}
         </button>
       </div>
     </form>

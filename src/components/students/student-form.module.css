@@ -49,6 +49,52 @@
   resize: vertical;
 }
 
+.field input[type="file"] {
+  padding: 0.55rem;
+}
+
+.helpText {
+  margin: 0;
+  color: #53617a;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.avatarPreview {
+  display: grid;
+  width: 8rem;
+  height: 8rem;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed #aeb9ca;
+  border-radius: 0.75rem;
+  background: #f7f9fc;
+  color: #53617a;
+  font-size: 0.875rem;
+}
+
+.avatarPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clearAvatarButton {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #294b98;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.clearAvatarButton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
