@@ -1,20 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Student } from "@/types/student";
+import { StudentAvatar } from "@/components/students/student-avatar";
 import styles from "./student-table.module.css";
 
 interface StudentTableProps {
   students: readonly Student[];
-}
-
-function getInitials(fullName: string): string {
-  return fullName
-    .trim()
-    .split(/\s+/)
-    .slice(-2)
-    .map((word) => word.charAt(0))
-    .join("")
-    .toLocaleUpperCase("vi");
 }
 
 export function StudentTable({ students }: StudentTableProps) {
@@ -46,25 +36,7 @@ export function StudentTable({ students }: StudentTableProps) {
           {students.map((student) => (
             <tr key={student.id}>
               <td>
-                <div
-                  className={styles.avatar}
-                  role="img"
-                  aria-label={`Ảnh đại diện của ${student.fullName}`}
-                >
-                  {student.avatarUrl ? (
-                    <Image
-                      src={student.avatarUrl}
-                      alt=""
-                      width={44}
-                      height={44}
-                      unoptimized
-                    />
-                  ) : (
-                    <span aria-hidden="true">
-                      {getInitials(student.fullName)}
-                    </span>
-                  )}
-                </div>
+                <StudentAvatar student={student} size="small" />
               </td>
               <td>{student.studentCode}</td>
               <td className={styles.name}>{student.fullName}</td>

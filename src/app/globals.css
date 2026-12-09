@@ -55,9 +55,11 @@ body {
   display: inline-flex;
   margin-top: 1.5rem;
   padding: 0.75rem 1rem;
+  border: 0;
   border-radius: 0.5rem;
   background: #294b98;
   color: #ffffff;
+  cursor: pointer;
   font-weight: 700;
   text-decoration: none;
 }
