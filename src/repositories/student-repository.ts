@@ -1,10 +1,14 @@
 import { mockStudents } from "@/data/mock-students";
 import type { CreateRepository } from "@/repositories/create-repository";
 import type { ReadRepository } from "@/repositories/read-repository";
+import type { UpdateRepository } from "@/repositories/update-repository";
 import type { Student } from "@/types/student";
 
 export class StudentRepository
-  implements ReadRepository<Student, string>, CreateRepository<Student>
+  implements
+    ReadRepository<Student, string>,
+    CreateRepository<Student>,
+    UpdateRepository<Student, string>
 {
   private readonly students: Student[];
 
@@ -22,6 +26,17 @@ export class StudentRepository
 
   create(student: Student): Student {
     this.students.push(student);
+    return student;
+  }
+
+  update(id: string, student: Student): Student | null {
+    const index = this.students.findIndex((current) => current.id === id);
+
+    if (index === -1) {
+      return null;
+    }
+
+    this.students[index] = student;
     return student;
   }
 }

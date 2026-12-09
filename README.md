@@ -25,6 +25,7 @@ npm run build
 - `/students`: danh sách sinh viên và nút mở form thêm mới.
 - `/students/new`: form tạo sinh viên, kiểm tra dữ liệu ở server và ngăn gửi lặp.
 - `/students/[id]`: trang chi tiết sinh viên.
+- `/students/[id]/edit`: form chỉnh sửa và cập nhật sinh viên.
 
 ## Cấu trúc chính
 

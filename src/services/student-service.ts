@@ -1,12 +1,14 @@
 import { StudentRepository } from "@/repositories/student-repository";
 import type { CreateRepository } from "@/repositories/create-repository";
 import type { ReadRepository } from "@/repositories/read-repository";
+import type { UpdateRepository } from "@/repositories/update-repository";
 import type { CreateStudentInput, Student } from "@/types/student";
 
 export class StudentService {
   constructor(
     private readonly studentRepository: ReadRepository<Student, string> &
-      CreateRepository<Student>,
+      CreateRepository<Student> &
+      UpdateRepository<Student, string>,
   ) {}
 
   getAllStudents(): readonly Student[] {
@@ -17,27 +19,31 @@ export class StudentService {
     return this.studentRepository.findById(id);
   }
 
-  isStudentCodeTaken(studentCode: string): boolean {
+  isStudentCodeTaken(
+    studentCode: string,
+    excludedStudentId?: string,
+  ): boolean {
     const normalizedCode = studentCode.trim().toLocaleUpperCase("en-US");
 
     return this.studentRepository
       .findAll()
       .some(
         (student) =>
+          student.id !== excludedStudentId &&
           student.studentCode.trim().toLocaleUpperCase("en-US") ===
-          normalizedCode,
+            normalizedCode,
       );
   }
 
-  isEmailTaken(email: string): boolean {
+  isEmailTaken(email: string, excludedStudentId?: string): boolean {
     const normalizedEmail = email.trim().toLocaleLowerCase("en-US");
 
     return this.studentRepository
       .findAll()
       .some(
         (student) =>
-          student.email.trim().toLocaleLowerCase("en-US") ===
-          normalizedEmail,
+          student.id !== excludedStudentId &&
+          student.email.trim().toLocaleLowerCase("en-US") === normalizedEmail,
       );
   }
 
@@ -52,6 +58,22 @@ export class StudentService {
     };
 
     return this.studentRepository.create(student);
+  }
+
+  updateStudent(id: string, input: CreateStudentInput): Student | null {
+    const currentStudent = this.studentRepository.findById(id);
+
+    if (!currentStudent) {
+      return null;
+    }
+
+    const updatedStudent: Student = {
+      ...currentStudent,
+      ...input,
+      updatedAt: new Date(),
+    };
+
+    return this.studentRepository.update(id, updatedStudent);
   }
 }
 
