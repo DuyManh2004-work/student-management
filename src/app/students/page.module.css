@@ -1,0 +1,43 @@
+.page {
+  width: min(100%, 76rem);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.heading {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #3759a8;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heading h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.description {
+  margin: 0.75rem 0 0;
+  color: #536078;
+  line-height: 1.6;
+}
+
+.count {
+  margin: 1rem 0 0;
+  color: #536078;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding: 2rem 1rem;
+  }
+}

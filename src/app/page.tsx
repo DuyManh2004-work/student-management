@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function HomePage() {
   return (
     <main className="page">
@@ -5,9 +7,11 @@ export default function HomePage() {
         <p className="eyebrow">Student Management System</p>
         <h1 id="page-title">Hệ thống quản lý sinh viên</h1>
         <p className="description">
-          Bộ khung Next.js đã sẵn sàng. Các chức năng quản lý sinh viên sẽ được
-          triển khai theo từng bước tiếp theo.
+          Xem danh sách sinh viên và thông tin cơ bản.
         </p>
+        <Link className="button" href="/students">
+          Xem danh sách sinh viên
+        </Link>
       </section>
     </main>
   );
