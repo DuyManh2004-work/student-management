@@ -10,6 +10,7 @@ export interface Student {
   readonly gender: Gender;
   readonly address: string;
   readonly avatarUrl: string | null;
+  readonly avatarPublicId: string | null;
   readonly createdAt: Date;
   readonly updatedAt: Date;
 }
