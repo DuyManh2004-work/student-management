@@ -10,7 +10,7 @@ export type StudentFormValidationResult =
   | { success: false; fieldErrors: StudentFieldErrors };
 
 export type StudentFormActionResult =
-  | { success: true }
+  | { success: true; warning?: string }
   | {
       success: false;
       fieldErrors: StudentFieldErrors;

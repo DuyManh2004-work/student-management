@@ -14,6 +14,7 @@ interface StudentFormPageProps {
   successHref: string;
   submitLabel: string;
   initialValues?: StudentFormValues;
+  initialAvatarUrl?: string | null;
 }
 
 export function StudentFormPage({
@@ -24,6 +25,7 @@ export function StudentFormPage({
   successHref,
   submitLabel,
   initialValues,
+  initialAvatarUrl,
 }: StudentFormPageProps) {
   return (
     <main className={styles.page}>
@@ -41,6 +43,7 @@ export function StudentFormPage({
         <StudentForm
           action={action}
           initialValues={initialValues}
+          initialAvatarUrl={initialAvatarUrl}
           submitLabel={submitLabel}
           successHref={successHref}
         />

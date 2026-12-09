@@ -37,6 +37,7 @@ export default async function EditStudentPage({
         gender: student.gender,
         address: student.address,
       }}
+      initialAvatarUrl={student.avatarUrl}
     />
   );
 }

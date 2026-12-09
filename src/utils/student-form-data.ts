@@ -16,3 +16,13 @@ export function readStudentFormValues(formData: FormData): StudentFormValues {
     address: getStringField(formData, "address"),
   };
 }
+
+export function readStudentAvatarPublicId(formData: FormData): string | null {
+  const value = formData.get("avatarPublicId");
+
+  if (value === null) {
+    return null;
+  }
+
+  return typeof value === "string" ? value.trim() : "";
+}

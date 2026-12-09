@@ -4,6 +4,7 @@ import type { DeleteRepository } from "@/repositories/delete-repository";
 import type { ReadRepository } from "@/repositories/read-repository";
 import type { UpdateRepository } from "@/repositories/update-repository";
 import type { CreateStudentInput, Student } from "@/types/student";
+import type { StudentAvatarAsset } from "@/types/student-avatar";
 
 export class StudentService {
   constructor(
@@ -49,12 +50,16 @@ export class StudentService {
       );
   }
 
-  createStudent(input: CreateStudentInput): Student {
+  createStudent(
+    input: CreateStudentInput,
+    avatar?: StudentAvatarAsset,
+  ): Student {
     const now = new Date();
     const student: Student = {
       ...input,
       id: crypto.randomUUID(),
-      avatarUrl: null,
+      avatarUrl: avatar?.secureUrl ?? null,
+      avatarPublicId: avatar?.publicId ?? null,
       createdAt: now,
       updatedAt: now,
     };
@@ -62,7 +67,11 @@ export class StudentService {
     return this.studentRepository.create(student);
   }
 
-  updateStudent(id: string, input: CreateStudentInput): Student | null {
+  updateStudent(
+    id: string,
+    input: CreateStudentInput,
+    avatar?: StudentAvatarAsset,
+  ): Student | null {
     const currentStudent = this.studentRepository.findById(id);
 
     if (!currentStudent) {
@@ -72,6 +81,8 @@ export class StudentService {
     const updatedStudent: Student = {
       ...currentStudent,
       ...input,
+      avatarUrl: avatar?.secureUrl ?? currentStudent.avatarUrl,
+      avatarPublicId: avatar?.publicId ?? currentStudent.avatarPublicId,
       updatedAt: new Date(),
     };
 
