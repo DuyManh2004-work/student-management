@@ -1,0 +1,81 @@
+.page {
+  width: min(100%, 76rem);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.heading {
+  margin-bottom: 2rem;
+}
+
+.headingRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #3759a8;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heading h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.description {
+  margin: 0.75rem 0 0;
+  color: #536078;
+  line-height: 1.6;
+}
+
+.createLink {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #294b98;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.createLink:hover {
+  background: #1e3978;
+}
+
+.createLink:focus-visible {
+  outline: 3px solid #90aaf0;
+  outline-offset: 3px;
+}
+
+.count {
+  margin: 1rem 0 0;
+  color: #536078;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding: 2rem 1rem;
+  }
+
+  .headingRow {
+    flex-direction: column;
+  }
+
+  .createLink {
+    width: 100%;
+  }
+}

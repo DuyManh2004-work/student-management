@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Student Management System
 
-## Getting Started
+Ứng dụng quản lý sinh viên được xây dựng bằng Next.js 16, React và TypeScript.
+Giao diện hiện dùng CSS thuần và App Router.
 
-First, run the development server:
+## Chạy dự án
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Các lệnh kiểm tra:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Chức năng hiện có
 
-To learn more about Next.js, take a look at the following resources:
+- `/students`: danh sách sinh viên và nút mở form thêm mới.
+- `/students/new`: form tạo sinh viên, kiểm tra dữ liệu ở server và ngăn gửi lặp.
+- `/students/[id]`: trang chi tiết sinh viên, có thể sửa hoặc xóa sau khi xác nhận.
+- `/students/[id]/edit`: form chỉnh sửa và cập nhật sinh viên.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Cấu trúc chính
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app/`: các route và bố cục App Router.
+- `src/components/students/`: giao diện có thể tái sử dụng như bảng, avatar và form.
+- `src/data/`: dữ liệu mẫu ban đầu.
+- `src/repositories/`: abstraction và thao tác với dữ liệu.
+- `src/services/`: nghiệp vụ quản lý sinh viên.
+- `src/validators/`: các hàm kiểm tra dữ liệu đầu vào.
+- `src/types/`: kiểu TypeScript dùng chung.
 
-## Deploy on Vercel
+## Lưu trữ dữ liệu
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Dữ liệu hiện được giữ trong bộ nhớ của server và khởi tạo lại từ dữ liệu mẫu khi
+server khởi động. Sinh viên mới sẽ mất khi server khởi động lại; cách lưu này
+chỉ phù hợp cho giai đoạn học tập, không thay thế cơ sở dữ liệu bền vững hoặc
+phù hợp cho triển khai production/serverless.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Cloudinary
+
+Thêm các biến `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` và
+`CLOUDINARY_API_SECRET` vào `.env.local`. File này đã được Git bỏ qua; không đặt
+API secret vào biến có tiền tố `NEXT_PUBLIC_` hoặc gửi nó về trình duyệt.
+
+Route `POST /api/cloudinary/signature` tạo chữ ký upload cho ảnh đại diện với
+định dạng JPG, JPEG, PNG hoặc WebP. Form kiểm tra dung lượng tối đa 10 MB,
+upload ảnh trực tiếp bằng chữ ký và chỉ lưu ảnh sau khi server xác minh metadata
+từ Cloudinary. API secret chỉ được dùng phía server.
+
+Khi thay ảnh đại diện, ảnh cũ được xóa sau khi thông tin sinh viên đã cập nhật.
+Khi xóa sinh viên, ảnh Cloudinary được xóa trước; nếu việc xóa ảnh thất bại,
+sinh viên sẽ được giữ lại để có thể thử lại.
+
+Ứng dụng hiện chưa có đăng nhập, vì vậy endpoint ký ảnh chưa gắn với một người
+dùng cụ thể. Trước khi triển khai công khai, cần bổ sung xác thực và giới hạn
+tần suất gọi endpoint.
