@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
 import type { Student } from "@/types/student";
 
@@ -9,25 +9,19 @@ interface StudentTableProps {
   students: Student[];
   loading?: boolean;
   error?: string;
-  onDelete?: (student: Student) => void;
 }
 
 export function StudentTable({
   students,
   loading = false,
   error,
-  onDelete,
 }: StudentTableProps) {
   if (loading) {
     return <p className={styles.state}>Đang tải danh sách sinh viên...</p>;
   }
 
   if (error) {
-    return (
-      <p className={styles.errorState} role="alert">
-        {error}
-      </p>
-    );
+    return <p className={styles.errorState} role="alert">{error}</p>;
   }
 
   if (students.length === 0) {
@@ -76,21 +70,9 @@ export function StudentTable({
                     : "Khác"}
               </td>
               <td>
-                <Link
-                  className={styles.detailLink}
-                  href={`/students/${student.id}`}
-                >
+                <Link className={styles.detailLink} href={`/students/${student.id}`}>
                   Xem chi tiết
                 </Link>
-                {onDelete && (
-                  <button
-                    className={styles.deleteButton}
-                    type="button"
-                    onClick={() => onDelete(student)}
-                  >
-                    Xóa
-                  </button>
-                )}
               </td>
             </tr>
           ))}

@@ -86,7 +86,8 @@
 }
 
 .backLink,
-.editLink {
+.editLink,
+.deleteButton {
   color: #1d4ed8;
   font-size: 0.82rem;
   font-weight: 700;
@@ -102,6 +103,20 @@
 
 .editLink:hover {
   background: #1e40af;
+}
+
+.deleteButton {
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fff7f7;
+  color: #b91c1c;
+  cursor: pointer;
+  padding: 10px 14px;
+  transition: background 140ms ease;
+}
+
+.deleteButton:hover {
+  background: #fee2e2;
 }
 
 .backLink:hover {
@@ -125,6 +140,13 @@
   color: #b91c1c;
 }
 
+.deleteError {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.82rem;
+}
+
 @media (max-width: 700px) {
   .card {
     grid-template-columns: 1fr;
@@ -145,7 +167,8 @@
     flex-direction: column-reverse;
   }
 
-  .editLink {
+  .editLink,
+  .deleteButton {
     text-align: center;
   }
 }

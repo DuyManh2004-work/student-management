@@ -79,26 +79,6 @@
   white-space: nowrap;
 }
 
-.deleteButton {
-  margin-left: 14px;
-  border: 1px solid #fee2e2;
-  border-radius: 7px;
-  background: #fff7f7;
-  color: #b91c1c;
-  cursor: pointer;
-  font-size: 0.75rem;
-  font-weight: 750;
-  padding: 7px 10px;
-  transition:
-    background 140ms ease,
-    border-color 140ms ease;
-}
-
-.deleteButton:hover {
-  border-color: #fecaca;
-  background: #fee2e2;
-}
-
 .detailLink:hover {
   text-decoration: underline;
 }
