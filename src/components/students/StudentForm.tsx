@@ -9,6 +9,8 @@ import styles from "./StudentForm.module.css";
 
 interface StudentFormProps {
   submitting?: boolean;
+  initialValues?: StudentFormValues;
+  submitLabel?: string;
   onSubmit: (
     input: CreateStudentInput,
     avatarFile: File | null,
@@ -31,9 +33,13 @@ const initialValues: StudentFormValues = {
 
 export function StudentForm({
   submitting = false,
+  initialValues: providedInitialValues,
+  submitLabel = "Thêm sinh viên",
   onSubmit,
 }: StudentFormProps) {
-  const [values, setValues] = useState<StudentFormValues>(initialValues);
+  const [values, setValues] = useState<StudentFormValues>(
+    providedInitialValues ?? initialValues,
+  );
   const [errors, setErrors] = useState<StudentFormErrors>({});
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
 
@@ -212,7 +218,7 @@ export function StudentForm({
       </div>
 
       <button className={styles.submitButton} type="submit" disabled={submitting}>
-        {submitting ? "Đang lưu..." : "Thêm sinh viên"}
+        {submitting ? "Đang lưu..." : submitLabel}
       </button>
     </form>
   );
