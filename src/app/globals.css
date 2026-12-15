@@ -1,8 +1,8 @@
 :root {
-  --background: #f8fafc;
-  --foreground: #111827;
+  --background: #f4f7fb;
+  --foreground: #172033;
   --surface: #ffffff;
-  --border: #e5e7eb;
+  --border: #e6ebf2;
 }
 
 html {
@@ -18,7 +18,9 @@ body {
 body {
   min-height: 100%;
   color: var(--foreground);
-  background: var(--background);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(219, 234, 254, 0.38), transparent 34rem),
+    var(--background);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -36,15 +38,16 @@ a {
 }
 
 main {
-  width: min(1120px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 32px 0;
+  padding: 42px 0 64px;
 }
 
 main h1 {
   margin: 0 0 24px;
   color: #111827;
-  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  letter-spacing: -0.045em;
 }
 
 button,
@@ -56,7 +59,7 @@ textarea {
 
 @media (max-width: 640px) {
   main {
-    width: min(100% - 24px, 1120px);
-    padding: 24px 0;
+    width: min(100% - 28px, 1180px);
+    padding: 30px 0 48px;
   }
 }
