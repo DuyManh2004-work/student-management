@@ -58,16 +58,30 @@ export default function CreateStudentPage() {
   };
 
   return (
-    <main>
-      <header className={styles.pageHeader}>
-        <h1>Thêm sinh viên</h1>
+    <main className={styles.page}>
+      <header className={styles.pageHeading}>
+        <div>
+          <p className={styles.eyebrow}>HỒ SƠ SINH VIÊN</p>
+          <h1>Thêm sinh viên mới</h1>
+          <p className={styles.subtitle}>
+            Điền thông tin cơ bản để tạo hồ sơ sinh viên.
+          </p>
+        </div>
         <Link className={styles.secondaryAction} href="/students">
           Quay lại
         </Link>
       </header>
+      {message && (
+        <p className={styles.formMessage} role="status">
+          {message}
+        </p>
+      )}
+      {error && (
+        <p className={`${styles.formMessage} ${styles.formError}`} role="alert">
+          {error}
+        </p>
+      )}
       <StudentForm submitting={submitting} onSubmit={handleSubmit} />
-      {message && <p role="status">{message}</p>}
-      {error && <p role="alert">{error}</p>}
     </main>
   );
 }

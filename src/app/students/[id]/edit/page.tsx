@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { StudentForm } from "@/components/students/StudentForm";
@@ -7,6 +8,8 @@ import type { StudentFormValues } from "@/schemas/student.schema";
 import { SupabaseStudentRepository } from "@/services/repositories/supabase.student.repository";
 import { StudentService } from "@/services/student.service";
 import type { CreateStudentInput, Student } from "@/types/student";
+
+import styles from "../../students.module.css";
 
 const studentService = new StudentService(
   new SupabaseStudentRepository(),
@@ -98,8 +101,22 @@ export default function EditStudentPage({
     }
   };
 
-  if (loading) return <p>Đang tải thông tin sinh viên...</p>;
-  if (!student) return <p>Không tìm thấy sinh viên.</p>;
+  if (loading) {
+    return (
+      <main>
+        <p className={styles.formMessage}>Đang tải thông tin sinh viên...</p>
+      </main>
+    );
+  }
+  if (!student) {
+    return (
+      <main>
+        <p className={`${styles.formMessage} ${styles.formError}`} role="alert">
+          {error || "Không tìm thấy sinh viên."}
+        </p>
+      </main>
+    );
+  }
 
   const initialValues: StudentFormValues = {
     studentCode: student.studentCode,
@@ -114,10 +131,32 @@ export default function EditStudentPage({
   };
 
   return (
-    <main>
-      <h1>Cập nhật sinh viên</h1>
-      {error && <p role="alert">{error}</p>}
-      {message && <p role="status">{message}</p>}
+    <main className={styles.page}>
+      <header className={styles.pageHeading}>
+        <div>
+          <p className={styles.eyebrow}>HỒ SƠ SINH VIÊN</p>
+          <h1>Chỉnh sửa hồ sơ</h1>
+          <p className={styles.subtitle}>
+            Cập nhật thông tin của {student.fullName}.
+          </p>
+        </div>
+        <Link
+          className={styles.secondaryAction}
+          href={`/students/${student.id}`}
+        >
+          Quay lại
+        </Link>
+      </header>
+      {error && (
+        <p className={`${styles.formMessage} ${styles.formError}`} role="alert">
+          {error}
+        </p>
+      )}
+      {message && (
+        <p className={styles.formMessage} role="status">
+          {message}
+        </p>
+      )}
       <StudentForm
         initialValues={initialValues}
         submitLabel="Cập nhật sinh viên"
