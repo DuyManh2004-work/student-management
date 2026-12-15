@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { StudentForm } from "@/components/students/StudentForm";
 import type { CreateStudentInput } from "@/types/student";
+
+import styles from "../students.module.css";
 
 export default function CreateStudentPage() {
   const [submitting, setSubmitting] = useState(false);
@@ -56,7 +59,12 @@ export default function CreateStudentPage() {
 
   return (
     <main>
-      <h1>Thêm sinh viên</h1>
+      <header className={styles.pageHeader}>
+        <h1>Thêm sinh viên</h1>
+        <Link className={styles.secondaryAction} href="/students">
+          Quay lại
+        </Link>
+      </header>
       <StudentForm submitting={submitting} onSubmit={handleSubmit} />
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}

@@ -10,6 +10,8 @@ import { SupabaseStudentRepository } from "@/services/repositories/supabase.stud
 import { StudentService } from "@/services/student.service";
 import type { Student } from "@/types/student";
 
+import styles from "./students.module.css";
+
 const studentService = new StudentService(
   new SupabaseStudentRepository(),
 );
@@ -93,9 +95,17 @@ export default function StudentsPage() {
 
   return (
     <main>
-      <h1>Danh sách sinh viên</h1>
-      <Link href="/students/create">Thêm sinh viên</Link>
-      {deleteMessage && <p role="status">{deleteMessage}</p>}
+      <header className={styles.pageHeader}>
+        <h1>Danh sách sinh viên</h1>
+        <Link className={styles.primaryAction} href="/students/create">
+          Thêm sinh viên
+        </Link>
+      </header>
+      {deleteMessage && (
+        <p className={styles.message} role="status">
+          {deleteMessage}
+        </p>
+      )}
       <StudentSearch value={searchQuery} onChange={setSearchQuery} />
       <StudentTable
         students={students}
