@@ -9,12 +9,14 @@ interface StudentTableProps {
   students: Student[];
   loading?: boolean;
   error?: string;
+  onDelete?: (student: Student) => void;
 }
 
 export function StudentTable({
   students,
   loading = false,
   error,
+  onDelete,
 }: StudentTableProps) {
   if (loading) {
     return <p className={styles.state}>Đang tải danh sách sinh viên...</p>;
@@ -80,6 +82,15 @@ export function StudentTable({
                 >
                   Xem chi tiết
                 </Link>
+                {onDelete && (
+                  <button
+                    className={styles.deleteButton}
+                    type="button"
+                    onClick={() => onDelete(student)}
+                  >
+                    Xóa
+                  </button>
+                )}
               </td>
             </tr>
           ))}
