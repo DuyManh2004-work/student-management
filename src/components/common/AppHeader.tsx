@@ -17,9 +17,6 @@ export function AppHeader() {
           <Link className={styles.navLink} href="/students">
             Sinh viên
           </Link>
-          <Link className={styles.navAction} href="/students/create">
-            Thêm sinh viên <span aria-hidden="true">+</span>
-          </Link>
         </nav>
       </div>
     </header>

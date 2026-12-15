@@ -71,34 +71,6 @@
   color: #1d4ed8;
 }
 
-.navAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border-radius: 10px;
-  background: #1d4ed8;
-  box-shadow: 0 5px 12px rgba(29, 78, 216, 0.16);
-  color: #ffffff;
-  font-size: 0.84rem;
-  font-weight: 750;
-  padding: 10px 14px;
-  transition:
-    background 140ms ease,
-    transform 140ms ease,
-    box-shadow 140ms ease;
-}
-
-.navAction:hover {
-  transform: translateY(-1px);
-  background: #1e40af;
-  box-shadow: 0 8px 16px rgba(29, 78, 216, 0.22);
-}
-
-.navAction span {
-  font-size: 1.1rem;
-  line-height: 0.8;
-}
-
 @media (max-width: 520px) {
   .inner {
     width: calc(100% - 28px);
@@ -114,7 +86,4 @@
     gap: 0;
   }
 
-  .navAction {
-    padding: 9px 11px;
-  }
 }
