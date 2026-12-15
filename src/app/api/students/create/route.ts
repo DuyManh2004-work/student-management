@@ -58,7 +58,11 @@ export async function POST(request: NextRequest) {
       await studentService.create(input);
     } catch (error) {
       if (avatarPublicId) {
-        await deleteAvatar(avatarPublicId);
+        try {
+          await deleteAvatar(avatarPublicId);
+        } catch {
+          // Keep the original database or validation error as the response.
+        }
       }
       throw error;
     }

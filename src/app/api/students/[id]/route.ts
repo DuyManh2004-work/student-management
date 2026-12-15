@@ -85,7 +85,18 @@ export async function PUT(
       existing.avatarPublicId &&
       existing.avatarPublicId !== uploadedPublicId
     ) {
-      await deleteAvatar(existing.avatarPublicId);
+      try {
+        await deleteAvatar(existing.avatarPublicId);
+      } catch {
+        return NextResponse.json(
+          {
+            message:
+              "Đã cập nhật sinh viên nhưng không thể xóa avatar cũ. Vui lòng thử xóa avatar cũ lại.",
+            avatarPublicId: existing.avatarPublicId,
+          },
+          { status: 207 },
+        );
+      }
     }
 
     return NextResponse.json({ message: "Cập nhật sinh viên thành công" });

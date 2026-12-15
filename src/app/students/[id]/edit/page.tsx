@@ -80,11 +80,13 @@ export default function EditStudentPage({
       });
       const result = (await response.json()) as { message?: string };
 
-      if (!response.ok) {
+      if (!response.ok && response.status !== 207) {
         throw new Error(result.message ?? "Không thể cập nhật sinh viên");
       }
 
-      setMessage("Cập nhật sinh viên thành công");
+      setMessage(
+        result.message ?? "Cập nhật sinh viên thành công",
+      );
     } catch (submitError) {
       setError(
         submitError instanceof Error
