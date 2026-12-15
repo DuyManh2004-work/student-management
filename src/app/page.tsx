@@ -1,69 +1,70 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+
+import styles from "./home.module.css";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
+    <main className={styles.main}>
+      <section className={styles.hero}>
+        <div className={styles.heroContent}>
+          <p className={styles.eyebrow}>STUDENT MANAGEMENT SYSTEM</p>
           <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
+            Mọi hồ sơ sinh viên,
+            <br />
+            <span>trong tầm kiểm soát.</span>
           </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className={styles.description}>
+            Quản lý thông tin sinh viên tập trung, tìm kiếm nhanh và cập nhật hồ
+            sơ thuận tiện trên mọi thiết bị.
           </p>
+          <div className={styles.actions}>
+            <Link className={styles.primaryAction} href="/students">
+              Mở danh sách sinh viên <span aria-hidden="true">→</span>
+            </Link>
+            <Link className={styles.secondaryAction} href="/students/create">
+              Thêm hồ sơ mới
+            </Link>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className={styles.visual} aria-hidden="true">
+          <div className={styles.visualGlow} />
+          <div className={styles.profileCard}>
+            <span className={styles.profileAvatar}>SV</span>
+            <span className={styles.profileLines}>
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className={styles.profileBadge}>HỒ SƠ SINH VIÊN</span>
+          </div>
+          <span className={`${styles.decor} ${styles.decorOne}`} />
+          <span className={`${styles.decor} ${styles.decorTwo}`} />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className={styles.features} aria-label="Các chức năng chính">
+        <article className={styles.feature}>
+          <span className={styles.featureNumber}>01</span>
+          <div>
+            <h2>Quản lý tập trung</h2>
+            <p>Thông tin cơ bản được tổ chức trong một danh sách rõ ràng.</p>
+          </div>
+        </article>
+        <article className={styles.feature}>
+          <span className={styles.featureNumber}>02</span>
+          <div>
+            <h2>Tìm kiếm tức thì</h2>
+            <p>Tìm sinh viên nhanh bằng mã sinh viên hoặc họ tên.</p>
+          </div>
+        </article>
+        <article className={styles.feature}>
+          <span className={styles.featureNumber}>03</span>
+          <div>
+            <h2>Cập nhật dễ dàng</h2>
+            <p>Xem, chỉnh sửa và quản lý ảnh đại diện trong cùng hệ thống.</p>
+          </div>
+        </article>
+      </section>
+    </main>
   );
 }
