@@ -9,7 +9,10 @@ import styles from "./StudentForm.module.css";
 
 interface StudentFormProps {
   submitting?: boolean;
-  onSubmit: (input: CreateStudentInput) => Promise<void> | void;
+  onSubmit: (
+    input: CreateStudentInput,
+    avatarFile: File | null,
+  ) => Promise<void> | void;
 }
 
 type StudentFormErrors = Partial<Record<keyof StudentFormValues, string>>;
@@ -67,7 +70,7 @@ export function StudentForm({
       });
 
       setErrors({});
-      await onSubmit(validated as CreateStudentInput);
+      await onSubmit(validated as CreateStudentInput, avatarFile);
     } catch (error) {
       if (
         error &&

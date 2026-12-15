@@ -3,26 +3,45 @@
 import { useState } from "react";
 
 import { StudentForm } from "@/components/students/StudentForm";
-import { SupabaseStudentRepository } from "@/services/repositories/supabase.student.repository";
-import { StudentService } from "@/services/student.service";
 import type { CreateStudentInput } from "@/types/student";
-
-const studentService = new StudentService(
-  new SupabaseStudentRepository(),
-);
 
 export default function CreateStudentPage() {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = async (input: CreateStudentInput) => {
+  const handleSubmit = async (
+    input: CreateStudentInput,
+    avatarFile: File | null,
+  ) => {
     setSubmitting(true);
     setMessage("");
     setError("");
 
     try {
-      await studentService.create(input);
+      const formData = new FormData();
+      formData.set("studentCode", input.studentCode);
+      formData.set("fullName", input.fullName);
+      formData.set("email", input.email);
+      formData.set("phone", input.phone);
+      formData.set("dateOfBirth", input.dateOfBirth);
+      formData.set("gender", input.gender);
+      formData.set("address", input.address);
+
+      if (avatarFile) {
+        formData.set("avatar", avatarFile);
+      }
+
+      const response = await fetch("/api/students/create", {
+        method: "POST",
+        body: formData,
+      });
+      const result = (await response.json()) as { message?: string };
+
+      if (!response.ok) {
+        throw new Error(result.message ?? "Không thể thêm sinh viên");
+      }
+
       setMessage("Thêm sinh viên thành công");
     } catch (submitError) {
       setError(
