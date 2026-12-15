@@ -1,6 +1,12 @@
 "use client";
 
-import { ChangeEvent, FormEvent, useState } from "react";
+import {
+  ChangeEvent,
+  FormEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { studentSchema, type StudentFormValues } from "@/schemas/student.schema";
 import type { CreateStudentInput } from "@/types/student";
@@ -42,6 +48,18 @@ export function StudentForm({
   );
   const [errors, setErrors] = useState<StudentFormErrors>({});
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [avatarPreviewUrl, setAvatarPreviewUrl] = useState<string | null>(
+    providedInitialValues?.avatarUrl ?? null,
+  );
+  const objectUrlRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current);
+      }
+    };
+  }, []);
 
   const handleChange =
     (field: keyof StudentFormValues) =>
@@ -59,6 +77,19 @@ export function StudentForm({
 
   const handleAvatarChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
+
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+
+    if (file) {
+      objectUrlRef.current = URL.createObjectURL(file);
+      setAvatarPreviewUrl(objectUrlRef.current);
+    } else {
+      setAvatarPreviewUrl(providedInitialValues?.avatarUrl ?? null);
+    }
+
     setAvatarFile(file);
   };
 
@@ -203,17 +234,31 @@ export function StudentForm({
 
         <div className={`${styles.field} ${styles.avatarField}`}>
           <label htmlFor="avatar">Ảnh đại diện</label>
-          <input
-            id="avatar"
-            name="avatar"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={handleAvatarChange}
-            disabled={submitting}
-          />
-          {avatarFile && (
-            <span className={styles.fileName}>{avatarFile.name}</span>
-          )}
+          <div className={styles.avatarPicker}>
+            <div className={styles.avatarPreview}>
+              {avatarPreviewUrl ? (
+                <img src={avatarPreviewUrl} alt="Xem trước ảnh đại diện" />
+              ) : (
+                <span aria-hidden="true">SV</span>
+              )}
+            </div>
+            <div className={styles.avatarControls}>
+              <input
+                id="avatar"
+                name="avatar"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleAvatarChange}
+                disabled={submitting}
+              />
+              <span className={styles.fileHint}>
+                JPG, PNG hoặc WEBP · tối đa 5 MB
+              </span>
+              {avatarFile && (
+                <span className={styles.fileName}>{avatarFile.name}</span>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 

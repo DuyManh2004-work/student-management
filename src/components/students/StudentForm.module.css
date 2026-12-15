@@ -65,6 +65,44 @@
   grid-column: 1 / -1;
 }
 
+.avatarPicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatarPreview {
+  display: grid;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #dbe4ef;
+  border-radius: 14px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.avatarPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarControls {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.fileHint {
+  color: #718096;
+  font-size: 0.78rem;
+}
+
 .error,
 .fileName {
   font-size: 0.8125rem;
@@ -76,6 +114,9 @@
 
 .fileName {
   color: #4b5563;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .submitButton {
@@ -118,5 +159,9 @@
   .addressField,
   .avatarField {
     grid-column: auto;
+  }
+
+  .avatarPicker {
+    align-items: flex-start;
   }
 }
