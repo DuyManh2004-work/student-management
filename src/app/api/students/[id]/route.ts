@@ -101,3 +101,49 @@ export async function PUT(
     );
   }
 }
+
+export async function DELETE(
+  _request: NextRequest,
+  context: { params: Promise<{ id: string }> },
+) {
+  try {
+    const { id } = await context.params;
+    const existing = await studentService.getById(id);
+
+    if (!existing) {
+      return NextResponse.json(
+        { message: "Không tìm thấy sinh viên" },
+        { status: 404 },
+      );
+    }
+
+    await studentService.delete(id);
+
+    if (existing.avatarPublicId) {
+      try {
+        await deleteAvatar(existing.avatarPublicId);
+      } catch {
+        return NextResponse.json(
+          {
+            message:
+              "Đã xóa dữ liệu sinh viên nhưng không thể xóa avatar. Vui lòng thử xóa avatar lại.",
+            avatarPublicId: existing.avatarPublicId,
+          },
+          { status: 207 },
+        );
+      }
+    }
+
+    return NextResponse.json({ message: "Xóa sinh viên thành công" });
+  } catch (error) {
+    return NextResponse.json(
+      {
+        message:
+          error instanceof Error
+            ? error.message
+            : "Không thể xóa sinh viên",
+      },
+      { status: 400 },
+    );
+  }
+}

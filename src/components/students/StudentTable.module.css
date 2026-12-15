@@ -55,6 +55,17 @@
   text-decoration: none;
 }
 
+.deleteButton {
+  margin-left: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #dc2626;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 7px 10px;
+}
+
 .detailLink:hover {
   text-decoration: underline;
 }
