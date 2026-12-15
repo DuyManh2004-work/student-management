@@ -1,40 +1,62 @@
 .tableWrapper {
   overflow-x: auto;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #ffffff;
+  border-top: 1px solid #edf1f6;
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 760px;
+  min-width: 780px;
 }
 
 .table th,
 .table td {
-  padding: 12px 14px;
+  padding: 15px 19px;
   text-align: left;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #f0f3f7;
 }
 
 .table th {
   background: #f8fafc;
-  color: #374151;
-  font-size: 0.8125rem;
+  color: #8390a3;
+  font-size: 0.67rem;
+  font-weight: 850;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+.table td {
+  color: #475569;
+  font-size: 0.84rem;
+  font-weight: 520;
 }
 
 .table tbody tr:hover {
-  background: #f9fafb;
+  background: #f9fbff;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody td:nth-child(3) {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.table tbody td:nth-child(2) {
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
 }
 
 .avatar,
 .avatarFallback {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #ffffff;
   border-radius: 50%;
+  box-shadow: 0 0 0 1px #e2e8f0;
 }
 
 .avatar {
@@ -44,26 +66,37 @@
 .avatarFallback {
   display: inline-grid;
   place-items: center;
-  background: #dbeafe;
-  color: #1d4ed8;
-  font-weight: 800;
+  background: linear-gradient(145deg, #dbeafe, #e0e7ff);
+  color: #4338ca;
+  font-size: 0.92rem;
+  font-weight: 850;
 }
 
 .detailLink {
-  color: #2563eb;
-  font-weight: 700;
-  text-decoration: none;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 750;
+  white-space: nowrap;
 }
 
 .deleteButton {
-  margin-left: 12px;
-  border: 0;
-  border-radius: 6px;
-  background: #dc2626;
-  color: #ffffff;
+  margin-left: 14px;
+  border: 1px solid #fee2e2;
+  border-radius: 7px;
+  background: #fff7f7;
+  color: #b91c1c;
   cursor: pointer;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 750;
   padding: 7px 10px;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+.deleteButton:hover {
+  border-color: #fecaca;
+  background: #fee2e2;
 }
 
 .detailLink:hover {
@@ -72,17 +105,25 @@
 
 .state,
 .errorState {
-  border-radius: 8px;
-  padding: 16px;
+  margin: 0;
+  padding: 34px 18px;
   text-align: center;
+  font-size: 0.88rem;
 }
 
 .state {
-  background: #f8fafc;
-  color: #4b5563;
+  background: #ffffff;
+  color: #64748b;
 }
 
 .errorState {
-  background: #fef2f2;
+  background: #fffafa;
   color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+  .table th,
+  .table td {
+    padding: 13px 15px;
+  }
 }

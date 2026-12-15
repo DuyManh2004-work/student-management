@@ -48,6 +48,7 @@ export function StudentDetail({
             alt={`Avatar của ${student.fullName}`}
             width={160}
             height={160}
+            loading="eager"
           />
         ) : (
           <span className={styles.avatarFallback} aria-label="Không có avatar">
@@ -87,9 +88,14 @@ export function StudentDetail({
         </div>
       </dl>
 
-      <Link className={styles.backLink} href="/students">
-        Quay lại danh sách
-      </Link>
+      <div className={styles.actions}>
+        <Link className={styles.backLink} href="/students">
+          Quay lại danh sách
+        </Link>
+        <Link className={styles.editLink} href={`/students/${student.id}/edit`}>
+          Chỉnh sửa hồ sơ
+        </Link>
+      </div>
     </article>
   );
 }

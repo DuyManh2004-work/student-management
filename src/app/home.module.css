@@ -1,0 +1,313 @@
+.main {
+  padding-top: 40px;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 390px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  overflow: hidden;
+  align-items: center;
+  border: 1px solid #e1e9f4;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 83% 48%, rgba(219, 234, 254, 0.9), transparent 30%),
+    linear-gradient(120deg, #ffffff 0%, #fbfdff 58%, #f0f6ff 100%);
+  box-shadow: 0 16px 45px rgba(30, 64, 175, 0.06);
+  padding: 48px 56px;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 590px;
+}
+
+.eyebrow {
+  margin-bottom: 17px;
+  color: #5272aa;
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.17em;
+}
+
+.hero h1 {
+  margin: 0;
+  color: #17233b;
+  font-size: clamp(2.2rem, 4vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.09;
+}
+
+.hero h1 span {
+  color: #315fd3;
+}
+
+.description {
+  max-width: 500px;
+  margin-top: 18px;
+  color: #64748b;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 750;
+  padding: 0 16px;
+  transition:
+    transform 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.primaryAction {
+  gap: 12px;
+  background: #1d4ed8;
+  box-shadow: 0 7px 15px rgba(29, 78, 216, 0.18);
+  color: #ffffff;
+}
+
+.primaryAction:hover {
+  transform: translateY(-1px);
+  background: #1e40af;
+  box-shadow: 0 10px 20px rgba(29, 78, 216, 0.22);
+}
+
+.primaryAction span {
+  font-size: 1.15rem;
+}
+
+.secondaryAction {
+  border: 1px solid #dce5f1;
+  background: rgba(255, 255, 255, 0.78);
+  color: #334155;
+}
+
+.secondaryAction:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+.visual {
+  position: relative;
+  display: grid;
+  min-height: 270px;
+  place-items: center;
+}
+
+.visualGlow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(96, 165, 250, 0.24), rgba(99, 102, 241, 0.12));
+  filter: blur(1px);
+}
+
+.profileCard {
+  position: relative;
+  display: flex;
+  width: 220px;
+  height: 150px;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 22px 50px rgba(50, 84, 150, 0.15),
+    inset 0 1px 0 #ffffff;
+  padding: 22px;
+  transform: rotate(-5deg);
+  backdrop-filter: blur(12px);
+}
+
+.profileAvatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #2563eb, #6366f1);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 850;
+}
+
+.profileLines {
+  position: absolute;
+  top: 28px;
+  right: 23px;
+  display: grid;
+  width: 95px;
+  gap: 8px;
+}
+
+.profileLines i {
+  height: 7px;
+  border-radius: 999px;
+  background: #dce6f4;
+}
+
+.profileLines i:first-child {
+  width: 82%;
+  background: #a9bddc;
+}
+
+.profileLines i:last-child {
+  width: 64%;
+}
+
+.profileBadge {
+  margin-top: 19px;
+  color: #8293ac;
+  font-size: 0.58rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.decor {
+  position: absolute;
+  border: 1px solid rgba(96, 125, 185, 0.2);
+  border-radius: 14px;
+}
+
+.decorOne {
+  top: 20px;
+  right: 18px;
+  width: 46px;
+  height: 46px;
+  transform: rotate(18deg);
+}
+
+.decorTwo {
+  bottom: 23px;
+  left: 18px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.feature {
+  display: flex;
+  min-height: 112px;
+  gap: 15px;
+  border: 1px solid #e7edf5;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 21px;
+}
+
+.featureNumber {
+  color: #6b8bd2;
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+}
+
+.feature h2 {
+  margin-bottom: 6px;
+  color: #263449;
+  font-size: 0.88rem;
+  letter-spacing: -0.02em;
+}
+
+.feature p {
+  color: #7b899d;
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    padding: 38px 34px;
+  }
+
+  .visual {
+    min-height: 220px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .feature {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding-top: 24px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    border-radius: 17px;
+    padding: 30px 22px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.05rem, 10vw, 2.8rem);
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+  }
+
+  .visual {
+    min-height: 190px;
+  }
+
+  .visualGlow {
+    width: 190px;
+    height: 190px;
+  }
+
+  .profileCard {
+    width: 205px;
+    height: 137px;
+  }
+
+  .feature {
+    padding: 18px;
+  }
+}

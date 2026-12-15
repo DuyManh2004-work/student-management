@@ -94,10 +94,17 @@ export default function StudentsPage() {
   };
 
   return (
-    <main>
-      <header className={styles.pageHeader}>
-        <h1>Danh sách sinh viên</h1>
+    <main className={styles.page}>
+      <header className={styles.pageHeading}>
+        <div>
+          <p className={styles.eyebrow}>TỔNG QUAN</p>
+          <h1>Quản lý sinh viên</h1>
+          <p className={styles.subtitle}>
+            Theo dõi và quản lý thông tin sinh viên trong hệ thống.
+          </p>
+        </div>
         <Link className={styles.primaryAction} href="/students/create">
+          <span aria-hidden="true">+</span>
           Thêm sinh viên
         </Link>
       </header>
@@ -106,13 +113,26 @@ export default function StudentsPage() {
           {deleteMessage}
         </p>
       )}
-      <StudentSearch value={searchQuery} onChange={setSearchQuery} />
-      <StudentTable
-        students={students}
-        loading={loading}
-        error={error}
-        onDelete={setSelectedStudent}
-      />
+      <section className={styles.listCard} aria-labelledby="student-list-heading">
+        <header className={styles.listHeader}>
+          <div>
+            <h2 id="student-list-heading">Danh sách sinh viên</h2>
+            <p>Thông tin các sinh viên đã được thêm vào hệ thống.</p>
+          </div>
+          <span className={styles.resultCount}>
+            {loading ? "Đang tải" : `${students.length} sinh viên`}
+          </span>
+        </header>
+        <div className={styles.toolbar}>
+          <StudentSearch value={searchQuery} onChange={setSearchQuery} />
+        </div>
+        <StudentTable
+          students={students}
+          loading={loading}
+          error={error}
+          onDelete={setSelectedStudent}
+        />
+      </section>
       <DeleteStudentModal
         open={selectedStudent !== null}
         studentName={selectedStudent?.fullName ?? ""}
