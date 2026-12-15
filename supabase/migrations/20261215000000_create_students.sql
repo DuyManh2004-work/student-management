@@ -62,3 +62,7 @@ on public.students
 for delete
 to anon, authenticated
 using (true);
+
+grant select, insert, update, delete
+on table public.students
+to anon, authenticated;
